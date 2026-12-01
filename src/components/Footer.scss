@@ -1,0 +1,20 @@
+.footer {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 1.5rem 1rem;
+	background: var(--bar);
+	color: var(--bar-ink);
+	font-size: 0.875rem;
+	text-align: center;
+
+	&__link {
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+
+		&:hover {
+			color: #fff;
+		}
+	}
+}

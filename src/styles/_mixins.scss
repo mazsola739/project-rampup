@@ -1,0 +1,75 @@
+// Breakpoints, from narrow to wide: the page is built for phones first.
+@mixin sm {
+	@media (min-width: 40rem) {
+		@content;
+	}
+}
+
+@mixin lg {
+	@media (min-width: 64rem) {
+		@content;
+	}
+}
+
+@mixin xl {
+	@media (min-width: 80rem) {
+		@content;
+	}
+}
+
+// The handwritten font of the 2022 titles.
+@mixin script($size) {
+	font-family: var(--font-script);
+	font-size: $size;
+	font-weight: 400;
+	line-height: 1.25;
+}
+
+// JSONPlaceholder writes everything in lower case.
+@mixin first-upper {
+	&::first-letter {
+		text-transform: uppercase;
+	}
+}
+
+@mixin truncate {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+@mixin line-clamp($lines) {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: $lines;
+	line-clamp: $lines;
+}
+
+// A light box on the page: comments, todos, list links.
+@mixin box {
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+	background: var(--card);
+}
+
+// The whole card is clickable: the link's ::after covers it.
+@mixin stretched-link {
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+@mixin grow-on-hover {
+	transition: transform 0.15s;
+
+	&:hover {
+		transform: scale(1.05);
+	}
+}

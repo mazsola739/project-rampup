@@ -1,0 +1,30 @@
+@use '../styles/mixins' as *;
+
+.with-aside {
+	display: grid;
+	gap: 2rem;
+
+	@include lg {
+		grid-template-columns: minmax(0, 1fr) 18rem;
+	}
+
+	&__main {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		min-width: 0;
+	}
+
+	&__aside {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		min-width: 0;
+
+		@include lg {
+			position: sticky;
+			top: 4rem;
+			align-self: start;
+		}
+	}
+}

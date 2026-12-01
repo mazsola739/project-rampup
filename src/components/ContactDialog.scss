@@ -1,0 +1,101 @@
+// The Contact me link of the footer and its window.
+.contact {
+	width: min(440px, calc(100vw - 2rem));
+	max-height: calc(100dvh - 2rem);
+	margin: auto;
+	padding: 1.5rem;
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+	background: var(--surface);
+	color: var(--ink);
+	text-align: left;
+	box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+	&::backdrop {
+		background: rgb(0 0 0 / 0.5);
+	}
+
+	&__open {
+		font-size: inherit;
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		cursor: pointer;
+
+		&:hover {
+			color: #fff;
+		}
+	}
+
+	&__top {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	&__title {
+		font-family: var(--font-script);
+		font-size: 2.25rem;
+		line-height: 1.25;
+	}
+
+	&__lead {
+		color: var(--muted);
+		font-size: 0.875rem;
+	}
+
+	&__close {
+		display: grid;
+		flex-shrink: 0;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		cursor: pointer;
+
+		&:hover {
+			background: var(--placeholder);
+		}
+	}
+
+	&__form {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		font-size: 0.875rem;
+	}
+
+	&__field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		font-weight: 600;
+	}
+
+	&__input {
+		padding: 0.5rem 0.75rem;
+		border: 1px solid var(--line);
+		border-radius: 0.5rem;
+		background: var(--card);
+		font-weight: 400;
+		resize: vertical;
+	}
+
+	&__send {
+		align-self: center;
+		width: 10rem;
+		margin-top: 0.25rem;
+	}
+
+	&__status {
+		min-height: 1.25rem;
+		text-align: center;
+	}
+
+	&__note {
+		color: var(--muted);
+		font-size: 0.75rem;
+	}
+}

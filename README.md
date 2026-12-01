@@ -1,78 +1,102 @@
 # Project Ramp-up
 
-**Awesome site**: a small browser for the posts, albums, photos, users and todos of the
-[JSONPlaceholder](https://jsonplaceholder.typicode.com) fake REST API.
+Two weeks, ten made-up users from JSONPlaceholder, and a hundred posts nobody can read.
 
-**Live:** <https://mazsola739.github.io/project-rampup/> · **Portfolio:** <https://mazsola739.github.io/mazsola739/>
+**Awesome site**: my ramp-up task from my EPAM days, February 2022. Before I joined my first project
+as a junior developer, I had two weeks to build a small browser for the posts, albums, photos, users
+and todos of the [JSONPlaceholder](https://jsonplaceholder.typicode.com) fake REST API, with the
+tools of that project: React, React Query, Axios and Sass.
 
-It was my ramp-up task from my EPAM days: in February 2022, before joining my first project as a junior
-developer, I built it with React 17, React Query 3 and Sass in two weeks. In 2026 I rebuilt it with today's
-tools and finished what was left open back then. The commits from 2022 are still here, the original state is
-tagged [`v2022`](../../tree/v2022).
+**Live:** https://mazsola739.github.io/project-rampup/
 
-## Features
+## What it does
 
-- **Posts**: paged cards with the author, a post page with its comments, and the latest comments on the side
-- **Albums**: paged cards with a cover photo, an album page with all its photos, a photo page with previous / next
-- **Users**: cards with the drawn avatars, a profile page with the user's posts, albums and todos
-- The page number is in the address (`#/posts?page=3`), so a page can be shared and the back button works
-- The next page loads while the current one stays on screen; every list has a loading and an error state
-- Light and dark theme, works on phones, keyboard and screen reader friendly
-- 404 page for unknown addresses and for posts, albums, photos or users that do not exist
+- **Posts**
+  - Paged cards with the author, and the latest comments in a side column, paged on their own.
+  - A post page with its comments.
+- **Albums**
+  - Paged cards with a cover photo, and all photos in a side column.
+  - An album page with all its photos, and a photo page with previous / next.
+- **Users**
+  - Cards with the drawn avatars, and all todos in a side column.
+  - A profile page with the user's posts, albums and todos.
+- **Everything around them**
+  - The page number is in the address (`#/posts?page=3`), so a page can be shared and the back
+    button works. The next page loads while the current one stays on screen.
+  - Loading and error states, and a 404 page for unknown addresses and for posts, albums, photos or
+    users that do not exist.
+  - Light and dark theme; works on phones, with the keyboard and with screen readers.
+  - **Footer** like on my other project pages, and a **Contact me** window (the message reaches me
+    through [Web3Forms](https://web3forms.com)). Every link to another site opens in a new tab.
 
-### What changed since 2022
+## Design
 
-| 2022                               | 2026                                                                                    |
-| ---------------------------------- | --------------------------------------------------------------------------------------- |
-| Create React App 5, Yarn           | Vite 8, Bun                                                                             |
-| React 17, React Router 6           | React 19, React Router 7 (hash routing for GitHub Pages)                                |
-| React Query 3 + Axios              | TanStack Query 5 + `fetch`, all queries in one place                                    |
-| Sass, BEM class names              | Tailwind CSS 4, the same grey palette, plus a dark theme                                |
-| Google Fonts from Google's servers | Self-hosted fonts (Fontsource), no outside requests for them                            |
-| One skipped test                   | 21 tests with Vitest and Testing Library                                                |
-| `TODO`s, Pagination never wired in | Comments on the post page, posts / albums / todos on the profile, pagination everywhere |
-| —                                  | Biome lint and format, GitHub Actions deploy to GitHub Pages                            |
+The grey palette of 2022 (eerie black, black panther, steel, baby seal, dust to dust, silver lake), a
+handwritten title font (Clicker Script) and Montserrat, both self-hosted. The header photo shows
+rice-ball cats. The dark theme came in 2026, from the same greys.
 
-## Stack
+## Built with
 
-React 19 · TypeScript · [TanStack Query 5](https://tanstack.com/query) · [React Router 7](https://reactrouter.com) ·
-[Tailwind CSS 4](https://tailwindcss.com) · [Vite](https://vite.dev) · [Vitest](https://vitest.dev) +
-Testing Library · [Biome](https://biomejs.dev) · [Bun](https://bun.sh)
+React 18 · TypeScript · [React Query 3](https://github.com/TanStack/query/tree/v3) +
+[Axios](https://axios-http.com) · [React Router](https://reactrouter.com) (hash routing for GitHub
+Pages) · [Sass](https://sass-lang.com) with BEM class names · [Vite](https://vite.dev) ·
+[Vitest](https://vitest.dev) + Testing Library · ESLint + Prettier · npm
 
-## Run locally
+The tools are the ones of 2022 where they still work. Two had to change:
 
-```bash
-bun install
-bun run dev
-```
-
-| Script              | What it does                                          |
-| ------------------- | ----------------------------------------------------- |
-| `bun run dev`       | dev server with hot reload                            |
-| `bun run build`     | type check + production build into `dist/`            |
-| `bun run preview`   | serve the production build locally                    |
-| `bun run test`      | unit and component tests (Vitest, happy-dom)          |
-| `bun run typecheck` | TypeScript check only                                 |
-| `bun run lint`      | Biome: lint, formatting, import order and class order |
-| `bun run format`    | apply every safe Biome fix and format the code        |
-
-## Project structure
+- **Create React App → Vite.** CRA is no longer maintained; Vite builds the same app.
+- **React Router 6 → 7.** Version 6 has known security issues that only version 7 fixes; the
+  package name (`react-router-dom`) and the code are the same as in 2022.
 
 ```
 src/
-  api/          fetch client, JSONPlaceholder types, every query of the app (queries.ts)
-  components/   layout, pagination, cards, avatars, theme toggle, small UI pieces
+  api/          Axios client, JSONPlaceholder types, every request as a React Query hook (queries.ts)
+  components/   layout, footer, Contact me, pagination, cards, avatars, theme toggle, small UI pieces
   pages/        Posts, Post, Albums, Album, Photo, Users, User, NotFound
+  styles/       Sass mixins: breakpoints, the title font, boxes
   assets/       header photo and the 10 user avatars from 2022
   test/         test setup and a small fake JSONPlaceholder for the tests
 ```
 
-## Deployment
+Every component has its own `.scss` file next to it. The colours are CSS variables in
+[`src/index.scss`](src/index.scss), so the theme can switch without a reload.
 
-Every push to `main` is linted, type checked, tested, built and published by
-`.github/workflows/deploy.yml`. One-time setup in the repository: **Settings → Pages → Source: GitHub Actions**.
+## History
 
-The app reads its data live from JSONPlaceholder (the photos come from [Lorem Picsum](https://picsum.photos)).
+- February 2022 – built in two weeks with Create React App, React 17, React Query 3, Axios and Sass;
+  some `TODO`s and the pagination were left open. The original state is tagged
+  [`v2022`](../../tree/v2022).
+- 2026 – finished what was left open: comments on the post page, posts, albums and todos on the
+  profile page, pagination on every list, loading and error states, a 404 page, a dark theme and
+  tests.
+- 2026 – back to the tools of 2022 (React 18, React Query 3, Axios, Sass, ESLint, Prettier, npm),
+  only moved from Create React App to Vite; footer with a Contact me window, like on my other
+  project pages.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+| Script              | What it does                                 |
+| ------------------- | -------------------------------------------- |
+| `npm run dev`       | dev server with hot reload                   |
+| `npm run build`     | type check + production build into `dist/`   |
+| `npm run preview`   | serve the production build locally           |
+| `npm test`          | unit and component tests (Vitest, happy-dom) |
+| `npm run typecheck` | TypeScript check only                        |
+| `npm run lint`      | ESLint, and a Prettier formatting check      |
+| `npm run format`    | apply ESLint fixes and format the code       |
+
+Every push to `main` is linted, type checked, tested, built and published to GitHub Pages by
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+
+The app reads its data live from JSONPlaceholder; the photos come from
+[Lorem Picsum](https://picsum.photos).
 
 ## License
 

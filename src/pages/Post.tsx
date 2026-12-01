@@ -1,50 +1,48 @@
-import { useQuery } from '@tanstack/react-query'
-import { postCommentsQuery, postQuery } from '../api/queries.ts'
-import { BackLink } from '../components/BackLink.tsx'
-import { UserBadge } from '../components/UserBadge.tsx'
-import { ErrorMessage, isNotFound, Loading, Title } from '../components/ui.tsx'
-import { useIdParam } from '../components/useIdParam.ts'
-import { NotFound } from './NotFound.tsx'
+import { isNotFound } from '../api/client';
+import { usePost, usePostComments } from '../api/queries';
+import { BackLink } from '../components/BackLink';
+import { UserBadge } from '../components/UserBadge';
+import { ErrorMessage, Loading, Title } from '../components/ui';
+import { useIdParam } from '../components/useIdParam';
+import { NotFound } from './NotFound';
+import './Post.scss';
 
 export function Post() {
-  const id = useIdParam()
-  const post = useQuery({ ...postQuery(id), enabled: id > 0 })
-  const comments = useQuery({ ...postCommentsQuery(id), enabled: post.isSuccess })
+	const id = useIdParam();
+	const post = usePost(id);
+	const comments = usePostComments(id, post.isSuccess);
 
-  if (!id) return <NotFound what="post" />
-  if (post.isPending) return <Loading label="Loading the post…" />
-  if (isNotFound(post.error)) return <NotFound what="post" />
-  if (post.isError) return <ErrorMessage error={post.error} onRetry={() => post.refetch()} />
+	if (!id || isNotFound(post.error)) return <NotFound what="post" />;
+	if (post.isError) return <ErrorMessage error={post.error} onRetry={() => post.refetch()} />;
+	if (!post.isSuccess) return <Loading label="Loading the post…" />;
 
-  return (
-    <article className="mx-auto flex max-w-3xl flex-col gap-5">
-      <BackLink to="/posts">All posts</BackLink>
-      <Title as="h2">
-        <span className="block first-letter:uppercase">{post.data.title}</span>
-      </Title>
-      <UserBadge userId={post.data.userId} size="md" />
-      <p className="text-lg leading-relaxed whitespace-pre-line first-letter:uppercase">
-        {post.data.body}
-      </p>
+	return (
+		<article className="post">
+			<BackLink to="/posts">All posts</BackLink>
+			<Title>
+				<span className="title__line">{post.data.title}</span>
+			</Title>
+			<UserBadge userId={post.data.userId} size="md" />
+			<p className="post__body">{post.data.body}</p>
 
-      <section className="mt-4 flex flex-col gap-3" aria-labelledby="comments-title">
-        <h3 id="comments-title" className="font-script text-3xl">
-          Comments{comments.data ? ` (${comments.data.length})` : ''}
-        </h3>
-        {comments.isPending && <Loading label="Loading the comments…" />}
-        {comments.isError && (
-          <ErrorMessage error={comments.error} onRetry={() => comments.refetch()} />
-        )}
-        <ul className="grid gap-3">
-          {comments.data?.map((comment) => (
-            <li key={comment.id} className="rounded-xl border border-line bg-card p-4">
-              <p className="font-semibold first-letter:uppercase">{comment.name}</p>
-              <p className="mt-1 text-xs text-muted">{comment.email.toLowerCase()}</p>
-              <p className="mt-2 text-sm first-letter:uppercase">{comment.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </article>
-  )
+			<section className="post__comments" aria-labelledby="comments-title">
+				<Title as="h3" id="comments-title">
+					Comments{comments.data ? ` (${comments.data.length})` : ''}
+				</Title>
+				{comments.isLoading && <Loading label="Loading the comments…" />}
+				{comments.isError && (
+					<ErrorMessage error={comments.error} onRetry={() => comments.refetch()} />
+				)}
+				<ul className="post__comment-list">
+					{comments.data?.map((comment) => (
+						<li key={comment.id} className="post__comment">
+							<p className="post__comment-name">{comment.name}</p>
+							<p className="post__comment-email">{comment.email.toLowerCase()}</p>
+							<p className="post__comment-body">{comment.body}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+		</article>
+	);
 }

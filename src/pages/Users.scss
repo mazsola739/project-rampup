@@ -1,0 +1,71 @@
+@use '../styles/mixins' as *;
+
+.users {
+	display: grid;
+	gap: 1rem;
+
+	@include sm {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	&__card {
+		position: relative;
+	}
+
+	&__head {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	&__names {
+		min-width: 0;
+	}
+
+	&__username {
+		@include script(1.875rem);
+		line-height: 1;
+	}
+
+	&__link {
+		@include stretched-link;
+	}
+
+	&__name {
+		@include truncate;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+
+	&__details {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0.25rem 0.75rem;
+		font-size: 0.875rem;
+
+		dt {
+			color: var(--muted);
+		}
+
+		dd {
+			@include truncate;
+		}
+	}
+
+	&__skeleton {
+		height: 12rem;
+	}
+}
+
+.latest-todos {
+	display: grid;
+	gap: 0.5rem;
+
+	&--stale {
+		opacity: 0.6;
+	}
+
+	&__skeleton {
+		height: 5rem;
+	}
+}

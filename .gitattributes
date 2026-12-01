@@ -1,0 +1,5 @@
+# LF everywhere, also on Windows: Prettier checks for it.
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.ico binary

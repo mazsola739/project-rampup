@@ -1,0 +1,39 @@
+@use '../styles/mixins' as *;
+
+.album {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+
+	&__photos {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.75rem;
+
+		@include sm {
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+
+		@include lg {
+			grid-template-columns: repeat(8, minmax(0, 1fr));
+		}
+	}
+
+	&__link {
+		display: block;
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-radius: 0.75rem;
+		@include grow-on-hover;
+	}
+
+	&__image {
+		width: 100%;
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+
+	&__skeleton {
+		aspect-ratio: 1;
+	}
+}

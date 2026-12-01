@@ -1,0 +1,44 @@
+@use '../styles/mixins' as *;
+
+.todo {
+	display: flex;
+	gap: 0.75rem;
+	padding: 0.75rem;
+	@include box;
+	font-size: 0.875rem;
+
+	&__check {
+		display: grid;
+		flex-shrink: 0;
+		place-items: center;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-top: 0.125rem;
+		border: 1px solid var(--line);
+		border-radius: 0.375rem;
+		font-size: 0.75rem;
+		font-weight: 700;
+	}
+
+	&__body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.375rem;
+		min-width: 0;
+	}
+
+	&__title {
+		@include first-upper;
+	}
+
+	&--done &__check {
+		border-color: var(--bar);
+		background: var(--bar);
+		color: var(--bar-ink);
+	}
+
+	&--done &__title {
+		color: var(--muted);
+		text-decoration: line-through;
+	}
+}

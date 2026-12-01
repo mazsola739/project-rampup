@@ -1,51 +1,48 @@
-import { useQuery } from '@tanstack/react-query'
-import { Link } from 'react-router'
-import { albumPhotosQuery, albumQuery } from '../api/queries.ts'
-import { BackLink } from '../components/BackLink.tsx'
-import { UserBadge } from '../components/UserBadge.tsx'
-import { ErrorMessage, isNotFound, Loading, Skeleton, Title } from '../components/ui.tsx'
-import { useIdParam } from '../components/useIdParam.ts'
-import { NotFound } from './NotFound.tsx'
+import { Link } from 'react-router-dom';
+import { isNotFound } from '../api/client';
+import { useAlbum, useAlbumPhotos } from '../api/queries';
+import { BackLink } from '../components/BackLink';
+import { UserBadge } from '../components/UserBadge';
+import { ErrorMessage, Loading, Skeleton, Title } from '../components/ui';
+import { useIdParam } from '../components/useIdParam';
+import { NotFound } from './NotFound';
+import './Album.scss';
 
 export function Album() {
-  const id = useIdParam()
-  const album = useQuery({ ...albumQuery(id), enabled: id > 0 })
-  const photos = useQuery({ ...albumPhotosQuery(id), enabled: album.isSuccess })
+	const id = useIdParam();
+	const album = useAlbum(id);
+	const photos = useAlbumPhotos(id, album.isSuccess);
 
-  if (!id) return <NotFound what="album" />
-  if (album.isPending) return <Loading label="Loading the album…" />
-  if (isNotFound(album.error)) return <NotFound what="album" />
-  if (album.isError) return <ErrorMessage error={album.error} onRetry={() => album.refetch()} />
+	if (!id || isNotFound(album.error)) return <NotFound what="album" />;
+	if (album.isError) return <ErrorMessage error={album.error} onRetry={() => album.refetch()} />;
+	if (!album.isSuccess) return <Loading label="Loading the album…" />;
 
-  return (
-    <div className="flex flex-col gap-5">
-      <BackLink to="/albums">All albums</BackLink>
-      <Title>
-        <span className="block first-letter:uppercase">{album.data.title}</span>
-      </Title>
-      <UserBadge userId={album.data.userId} size="md" />
-      {photos.isError && <ErrorMessage error={photos.error} onRetry={() => photos.refetch()} />}
-      <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-8">
-        {photos.data ? (
-          photos.data.map((photo) => (
-            <li key={photo.id}>
-              <Link
-                to={`/photos/${photo.id}`}
-                className="block overflow-hidden rounded-xl border border-line transition-transform hover:scale-105"
-              >
-                <img
-                  src={photo.thumbnailUrl}
-                  alt={photo.title}
-                  loading="lazy"
-                  className="aspect-square w-full object-cover"
-                />
-              </Link>
-            </li>
-          ))
-        ) : (
-          <Skeleton count={16} className="aspect-square" />
-        )}
-      </ul>
-    </div>
-  )
+	return (
+		<div className="album">
+			<BackLink to="/albums">All albums</BackLink>
+			<Title>
+				<span className="title__line">{album.data.title}</span>
+			</Title>
+			<UserBadge userId={album.data.userId} size="md" />
+			{photos.isError && <ErrorMessage error={photos.error} onRetry={() => photos.refetch()} />}
+			<ul className="album__photos">
+				{photos.data ? (
+					photos.data.map((photo) => (
+						<li key={photo.id}>
+							<Link to={`/photos/${photo.id}`} className="album__link">
+								<img
+									src={photo.thumbnailUrl}
+									alt={photo.title}
+									loading="lazy"
+									className="album__image"
+								/>
+							</Link>
+						</li>
+					))
+				) : (
+					<Skeleton count={16} className="album__skeleton" />
+				)}
+			</ul>
+		</div>
+	);
 }

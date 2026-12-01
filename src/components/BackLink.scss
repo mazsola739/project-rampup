@@ -1,0 +1,14 @@
+.back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	width: fit-content;
+	color: var(--muted);
+	font-size: 0.875rem;
+	font-weight: 600;
+
+	&:hover {
+		color: var(--ink);
+		text-decoration: underline;
+	}
+}

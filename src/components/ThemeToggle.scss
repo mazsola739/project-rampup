@@ -1,0 +1,15 @@
+.theme-toggle {
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 50%;
+	color: var(--bar-ink);
+	font-size: 1.125rem;
+	cursor: pointer;
+	transition: background-color 0.15s;
+
+	&:hover {
+		background: rgb(255 255 255 / 0.15);
+	}
+}

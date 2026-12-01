@@ -1,0 +1,96 @@
+@use '../styles/mixins' as *;
+
+.user {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+
+	&__card {
+		@include sm {
+			flex-direction: row;
+			align-items: center;
+			gap: 1.5rem;
+		}
+	}
+
+	&__info {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 0.75rem;
+		min-width: 0;
+	}
+
+	&__name {
+		font-weight: 600;
+	}
+
+	&__motto {
+		color: var(--muted);
+		font-size: 0.875rem;
+		font-style: italic;
+	}
+
+	&__details {
+		display: grid;
+		gap: 0.25rem 1.5rem;
+		font-size: 0.875rem;
+
+		@include sm {
+			grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+		}
+
+		dt {
+			color: var(--muted);
+		}
+
+		dd {
+			@include truncate;
+		}
+	}
+
+	&__address {
+		white-space: normal;
+
+		@include sm {
+			grid-column: span 3;
+		}
+	}
+
+	&__email:hover {
+		text-decoration: underline;
+	}
+
+	&__lists {
+		display: grid;
+		gap: 2rem;
+
+		@include lg {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	&__section {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	&__list {
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	&__link {
+		display: block;
+		padding: 0.75rem;
+		@include box;
+		@include first-upper;
+		font-size: 0.875rem;
+		transition: border-color 0.15s;
+
+		&:hover {
+			border-color: var(--accent);
+		}
+	}
+}

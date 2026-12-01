@@ -1,0 +1,74 @@
+@use '../styles/mixins' as *;
+
+.posts {
+	display: grid;
+	gap: 1rem;
+	transition: opacity 0.15s;
+
+	@include sm {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	// The previous page, while the next one loads.
+	&--stale {
+		opacity: 0.6;
+	}
+
+	&__title {
+		@include script(1.5rem);
+		@include first-upper;
+	}
+
+	&__body {
+		@include line-clamp(3);
+		@include first-upper;
+		color: var(--muted);
+		font-size: 0.875rem;
+	}
+
+	&__read {
+		margin-top: auto;
+	}
+
+	&__skeleton {
+		height: 13rem;
+	}
+}
+
+.latest-comments {
+	display: grid;
+	gap: 0.75rem;
+
+	&--stale {
+		opacity: 0.6;
+	}
+
+	&__item {
+		padding: 0.75rem;
+		@include box;
+		font-size: 0.875rem;
+	}
+
+	&__body {
+		@include line-clamp(3);
+		@include first-upper;
+	}
+
+	&__meta {
+		margin-top: 0.5rem;
+		color: var(--muted);
+		font-size: 0.75rem;
+	}
+
+	&__link {
+		font-weight: 600;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__skeleton {
+		height: 6rem;
+	}
+}

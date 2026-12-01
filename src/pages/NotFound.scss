@@ -1,0 +1,21 @@
+.not-found {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+	max-width: 36rem;
+	margin: 0 auto;
+	padding: 3rem 0;
+	text-align: center;
+
+	&__code {
+		color: var(--muted);
+		font-family: var(--font-script);
+		font-size: 6rem;
+		line-height: 1;
+	}
+
+	&__text {
+		color: var(--muted);
+	}
+}

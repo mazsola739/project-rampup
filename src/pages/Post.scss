@@ -1,0 +1,50 @@
+@use '../styles/mixins' as *;
+
+.post {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	max-width: 48rem;
+	margin: 0 auto;
+
+	&__body {
+		@include first-upper;
+		font-size: 1.125rem;
+		line-height: 1.625;
+		white-space: pre-line;
+	}
+
+	&__comments {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		margin-top: 1rem;
+	}
+
+	&__comment-list {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	&__comment {
+		padding: 1rem;
+		@include box;
+	}
+
+	&__comment-name {
+		@include first-upper;
+		font-weight: 600;
+	}
+
+	&__comment-email {
+		margin-top: 0.25rem;
+		color: var(--muted);
+		font-size: 0.75rem;
+	}
+
+	&__comment-body {
+		@include first-upper;
+		margin-top: 0.5rem;
+		font-size: 0.875rem;
+	}
+}
