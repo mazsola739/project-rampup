@@ -28,7 +28,7 @@ describe('layout', () => {
 		renderApp('/posts');
 		const footer = screen.getByRole('contentinfo');
 		await userEvent.click(within(footer).getByRole('button', { name: 'Contact me' }));
-		expect(screen.getByRole('dialog', { name: 'Get in touch' })).toBeInTheDocument();
+		expect(screen.getByRole('dialog', { name: 'Drop me a line' })).toBeInTheDocument();
 	});
 
 	it('switches to the dark theme and remembers it', async () => {

@@ -15,6 +15,16 @@ async function fillAndSend() {
 }
 
 describe('ContactDialog', () => {
+	it('opens with its title and intro', async () => {
+		render(<ContactDialog />);
+		await userEvent.click(screen.getByRole('button', { name: 'Contact me' }));
+
+		expect(screen.getByRole('dialog', { name: 'Drop me a line' })).toBeInTheDocument();
+		expect(
+			screen.getByText("A question, an idea or just a hello – my inbox isn't picky."),
+		).toBeInTheDocument();
+	});
+
 	it('sends the message through Web3Forms and thanks for it', async () => {
 		const post = vi.spyOn(axios, 'post').mockResolvedValue({ data: { success: true } });
 

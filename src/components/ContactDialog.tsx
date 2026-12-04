@@ -78,18 +78,15 @@ export function ContactDialog() {
 				<div className="contact__top">
 					<div>
 						<h2 id="contact-title" className="contact__title">
-							Get in touch
+							Drop me a line
 						</h2>
-						<p className="contact__lead">Write me a message and I'll write back.</p>
+						<p className="contact__lead">
+							A question, an idea or just a hello – my inbox isn't picky.
+						</p>
 					</div>
-					<button
-						type="button"
-						aria-label="Close"
-						onClick={() => setIsOpen(false)}
-						className="contact__close"
-					>
+					<Button aria-label="Close" onClick={() => setIsOpen(false)} className="contact__close">
 						✕
-					</button>
+					</Button>
 				</div>
 				<form onSubmit={send} className="contact__form">
 					<label className="contact__field">
@@ -113,14 +110,14 @@ export function ContactDialog() {
 							className="contact__input"
 						/>
 					</label>
-					<label className="contact__field">
+					<label className="contact__field contact__field--grow">
 						Message
 						<textarea
 							name="message"
 							required
 							maxLength={5000}
 							rows={5}
-							className="contact__input"
+							className="contact__input contact__message"
 						/>
 					</label>
 					{/* People don't see it, spam bots tick it. */}
@@ -132,15 +129,18 @@ export function ContactDialog() {
 						aria-hidden="true"
 						hidden
 					/>
-					<Button type="submit" disabled={status === 'sending'} className="contact__send">
-						{status === 'sending' ? 'Sending…' : 'Send message'}
-					</Button>
-					<p role="status" className="contact__status">
-						{STATUS_TEXT[status]}
-					</p>
+					{/* The Send button sits on the right, its status message to the left of it. */}
+					<div className="contact__actions">
+						<p role="status" className="contact__status">
+							{STATUS_TEXT[status]}
+						</p>
+						<Button type="submit" disabled={status === 'sending'} className="contact__send">
+							{status === 'sending' ? 'Sending…' : 'Send message'}
+						</Button>
+					</div>
 					<p className="contact__note">
-						Your message reaches my inbox through Web3Forms. I only use your name and e-mail address
-						to write back to you.
+						Your message reaches me through Web3Forms. I only use your name and e-mail address to
+						reply.
 					</p>
 				</form>
 			</dialog>
