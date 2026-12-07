@@ -18,3 +18,23 @@
 		}
 	}
 }
+
+/* Phones: a quiet fine-print block, lines balanced so no lone word hangs on a line of its own. */
+.footer p {
+	text-wrap: balance;
+}
+
+@media (max-width: 600px) {
+	.footer {
+		gap: 0.35rem;
+		padding: 1.25rem 1.25rem;
+		font-size: 0.75rem;
+		line-height: 1.45;
+
+		&__link {
+			font-weight: 500;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 3px;
+		}
+	}
+}
