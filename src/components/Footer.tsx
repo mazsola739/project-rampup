@@ -1,4 +1,4 @@
-import { PORTFOLIO_URL, REPO_URL } from '../site';
+import { PORTFOLIO_URL, REPO_URL, SUPPORT_URL } from '../site';
 import { ContactDialog } from './ContactDialog';
 import { ExternalLink } from './ExternalLink';
 import './Footer.scss';
@@ -23,6 +23,10 @@ export function Footer() {
 				{' · '}
 				<ExternalLink href={REPO_URL} className="footer__link">
 					GitHub
+				</ExternalLink>
+				{' · '}
+				<ExternalLink href={SUPPORT_URL} className="footer__link">
+					Sponsor me
 				</ExternalLink>
 				{' · '}
 				<ContactDialog />

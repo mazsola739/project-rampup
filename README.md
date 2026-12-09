@@ -98,6 +98,10 @@ Every push to `main` is linted, type checked, tested, built and published to Git
 The app reads its data live from JSONPlaceholder; the photos come from
 [Lorem Picsum](https://picsum.photos).
 
+## Support
+
+If this project helps you ramp up, you can [sponsor me](https://mazsola739.github.io/mazsola739/support/) 🦄 (GitHub Sponsors).
+
 ## License
 
 The code is under the [MIT License](LICENSE). The background picture and the user avatars

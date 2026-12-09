@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { PORTFOLIO_URL, REPO_URL } from './site';
+import { PORTFOLIO_URL, REPO_URL, SUPPORT_URL } from './site';
 import { renderApp } from './test/renderApp';
 
 describe('layout', () => {
@@ -15,6 +15,7 @@ describe('layout', () => {
 		for (const [name, href] of [
 			[/^Portfolio/, PORTFOLIO_URL],
 			[/^GitHub/, REPO_URL],
+			[/^Sponsor me/, SUPPORT_URL],
 			[/^JSONPlaceholder/, 'https://jsonplaceholder.typicode.com'],
 		] as const) {
 			const link = within(footer).getByRole('link', { name });
